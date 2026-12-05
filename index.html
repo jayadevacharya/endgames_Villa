@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#161e1c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>100 Essential Endgames — Interactive Trainer &amp; Notebook</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- MOBILE HEADER BAR -->
+  <header class="mobile-bar">
+    <button class="btn" id="btnOpenDrawer" aria-label="Open endgame catalog">☰ Endgames</button>
+    <div class="mobile-title" id="mobileTitle">#01 Endgame</div>
+    <button class="btn primary" id="btnMobileNext" aria-label="Next endgame">Next ▶</button>
+  </header>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebarDrawer">
+      <div class="brand">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h1>♜ 100 Essential Endgames</h1>
+          <button class="btn mobile-close-btn" id="btnCloseDrawer" aria-label="Close catalog">✕</button>
+        </div>
+        <div class="subtitle">Theoretical Endgame Trainer · Original Guides + Personal Notes</div>
+        <div class="overall-progress">
+          <div class="progress-row"><span id="progressText">0 mastered</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search #52, Lucena, Philidor, Opposition..." />
+
+        <div class="priority-chips">
+          <button class="priority-chip" data-cat="King &amp; Pawn Endgames">⭐ K+P</button>
+          <button class="priority-chip" data-cat="Rook &amp; Pawn Endgames">⭐ Rook</button>
+        </div>
+
+        <select id="categorySelect" class="select-input">
+          <option value="ALL">All Categories</option>
+        </select>
+
+        <div class="status-pills">
+          <button class="pill active" data-status="all">All</button>
+          <button class="pill" data-status="unseen">Unseen</button>
+          <button class="pill" data-status="review">Review</button>
+          <button class="pill" data-status="mastered">Mastered</button>
+          <button class="pill" data-status="bookmarked">★ Saved</button>
+          <button class="pill" data-status="notes">📝 Notes</button>
+        </div>
+      </div>
+
+      <div class="endgame-list" id="endgameList"></div>
+    </aside>
+
+    <!-- CENTER STAGE -->
+    <main class="stage">
+      <div class="stage-top">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="drill">🎯 Guided Drill</button>
+          <button class="mode-tab" data-mode="bot">🤖 Play vs. Bot</button>
+          <button class="mode-tab" data-mode="study">📖 Study</button>
+        </div>
+        <div class="turn-badge">
+          <span class="turn-dot w" id="turnDot"></span>
+          <span id="turnText">White to move</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+        <svg class="arrow-layer" id="arrowLayer" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="stage-bottom">
+        <div class="btn-group">
+          <button class="btn" id="btnPrev">◀ Prev</button>
+          <button class="btn primary" id="btnNext">Next ▶</button>
+          <button class="btn" id="btnRandom">🎲 Random</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btnFlip" title="Flip board (F)">🔄 Flip (F)</button>
+          <button class="btn warn" id="btnHint" title="Show hint (H)">💡 Hint (H)</button>
+          <button class="btn" id="btnSolution">👁️ Solution</button>
+          <button class="btn" id="btnSwapSide" style="display:none;">⇄ Swap Sides</button>
+          <button class="btn" id="btnUndo" style="display:none;">↩ Undo</button>
+          <button class="btn" id="btnReset">↺ Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="inspector">
+      <div class="eg-header">
+        <div class="eg-kicker" id="egKicker">Endgame #001</div>
+        <h2 id="egTitle">Loading...</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <span class="goal-pill win" id="egGoal">White to move</span>
+          <a id="egLichessLink" class="mini-link" href="#" target="_blank" rel="noopener">Open on Lichess ↗</a>
+        </div>
+        <div class="btn-group" style="margin-top:9px;">
+          <button class="btn" id="btnBookmark">☆ Bookmark</button>
+          <button class="btn" id="btnMarkMastered">Mark Mastered</button>
+        </div>
+      </div>
+
+      <div class="feedback-card info" id="feedbackCard">
+        <div class="feedback-title" id="feedbackTitle">Ready to Practice</div>
+        <div id="feedbackBody">Find the key endgame move on the board.</div>
+      </div>
+
+      <!-- ORIGINAL CONCEPT GUIDE -->
+      <div class="concept-card" id="conceptCard">
+        <div class="concept-head">
+          <span>📚 Concept &amp; Principle Guide</span>
+          <span id="conceptTag">Theory</span>
+        </div>
+        <div class="concept-body" id="conceptSummary"></div>
+        <ul class="concept-points" id="conceptPoints"></ul>
+      </div>
+
+      <!-- PERSONAL STUDY NOTES (SAVED LOCALLY) -->
+      <div class="notes-card">
+        <div class="notes-head">
+          <span>📝 My Study Notes (Synced Locally)</span>
+          <span class="notes-saved" id="notesSaved"></span>
+        </div>
+        <textarea id="notesInput" class="notes-textarea" placeholder="Jot down your own book takeaways, page number, or traps to remember for this position..."></textarea>
+      </div>
+
+      <div class="habit-box">
+        <strong>🧠 Opponent-Perspective Habit:</strong> Press <strong>F</strong> before key moves to scan your opponent's best defense.
+        <label>
+          <input type="checkbox" id="chkStartFlipped" />
+          Start Flipped (Hard Mode — train opponent's view!)
+        </label>
+      </div>
+
+      <div class="moves-card">
+        <div class="moves-card-head">
+          <span id="movesHeadLabel">Solution Progress</span>
+          <div id="studyStepControls" style="display:none;gap:4px;">
+            <button class="pill" id="btnStepStart" title="Start">⏮</button>
+            <button class="pill" id="btnStepBack" title="Previous move (←)">◀</button>
+            <button class="pill" id="btnStepFwd" title="Next move (→)">▶</button>
+            <button class="pill" id="btnStepEnd" title="End">⏭</button>
+          </div>
+        </div>
+        <div class="moves-list" id="movesList"></div>
+        <div class="variations-box" id="variationsBox" style="display:none;"></div>
+      </div>
+
+      <div class="settings-row">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="themeSelect" class="select-input" style="padding:4px 8px;font-size:12px;width:auto;">
+            <option value="green">Tournament Green</option>
+            <option value="brown">Lichess Brown</option>
+            <option value="walnut">Classic Walnut</option>
+            <option value="slate">Slate Blue</option>
+          </select>
+          <button class="btn" id="btnSound" style="padding:4px 8px;font-size:11.5px;">🔊 Sound On</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="pill" id="btnExport" title="Backup mastery & notes">Export</button>
+          <button class="pill" id="btnImport" title="Restore mastery & notes">Import</button>
+          <input type="file" id="fileImport" accept=".json" style="display:none;" />
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="promoBackdrop">
+    <div class="promo-modal">
+      <h3>Choose Promotion Piece</h3>
+      <div class="promo-choices" id="promoChoices"></div>
+    </div>
+  </div>
+
+  <script src="pieces.js"></script>
+  <script src="chess-engine.js"></script>
+  <script src="endgames-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

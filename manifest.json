@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "100 Essential Endgames Trainer",
+  "short_name": "100 Endgames",
+  "description": "Practice essential theoretical chess endgames with original concept guides, personal study notes, Guided Drill & Play vs. Bot",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111615",
+  "theme_color": "#16201d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
